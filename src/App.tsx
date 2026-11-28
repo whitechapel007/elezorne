@@ -2,9 +2,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { Home } from "./pages/Home";
-import { AboutPage, CaseStudiesPage, ContactPage, ServicesPage } from "./pages/ContentPages";
-import { Demo } from "./pages/Demo";
-import { Article, Blog, CaseDetail, NotFound, ServiceDetail } from "./pages/ContentPages";
+import { AboutPage, Article, Blog, CaseDetail, CaseStudiesPage, ContactPage, DemoPage, NotFound, ServiceDetail, ServicesPage } from "./pages/ContentPages";
 
 function App() {
   return (
@@ -22,7 +20,7 @@ function App() {
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:id" element={<Article />} />
             <Route path="/contact" element={<ContactPage />} />
-            <Route path="/demo" element={<Demo />} />
+            <Route path="/demo" element={<DemoPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
