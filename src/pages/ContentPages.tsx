@@ -93,10 +93,10 @@ export const ContactPage = () => <main className="contact-page">
   <section className="contact-content">
     <motion.div className="contact-info" initial={{opacity:0,y:22}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.2}} transition={{duration:.6}}>
       <span className="point-num">GET IN TOUCH</span><h2>We’re ready<br/>to listen.</h2><p>Send us a note about the process or operational challenge on your mind.</p>
-      <div className="contact-method"><Mail/><div><b>Email</b><a href="mailto:info@elezorne.com">info@elezorne.com</a></div></div>
-      <div className="contact-method"><Phone/><div><b>Phone</b><span>Nigerian business number to be supplied</span></div></div>
-      <div className="contact-method"><MessageCircle/><div><b>WhatsApp</b><span>WhatsApp contact to be supplied</span></div></div>
-      <div className="contact-method"><MapPin/><div><b>Market</b><span>Nigeria</span></div></div>
+      <div className="contact-method"><Mail/><div><b>Email</b><a href="mailto:ceo@elezornenig.com">ceo@elezornenig.com</a></div></div>
+      <div className="contact-method"><Phone/><div><b>Phone</b><a href="tel:+2347066845968">+234 706 684 5968</a><br/><a href="tel:+2348122978069">+234 812 297 8069</a></div></div>
+      <div className="contact-method"><MessageCircle/><div><b>WhatsApp</b><a href="https://wa.me/234706684596" target="_blank" rel="noopener noreferrer">+234 706 684 5968</a></div></div>
+      <div className="contact-method"><MapPin/><div><b>Location</b><span>Abuja, FCT, Nigeria</span></div></div>
     </motion.div>
     <div className="contact-form-panel"><span className="point-num">SEND AN ENQUIRY</span><h2>How can we help?</h2><p>Share a few details and we’ll know where to begin.</p><ContactForm className="contact-form"/></div>
   </section>
