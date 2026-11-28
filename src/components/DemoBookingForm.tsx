@@ -85,7 +85,7 @@ export const DemoBookingForm: React.FC<DemoFormProps> = ({
             {...register("firstName")}
             type="text"
             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            placeholder="John"
+            placeholder="Ada"
           />
           {errors.firstName && (
             <p className="text-red-500 text-sm mt-1">
@@ -102,7 +102,7 @@ export const DemoBookingForm: React.FC<DemoFormProps> = ({
             {...register("lastName")}
             type="text"
             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            placeholder="Doe"
+            placeholder="Okafor"
           />
           {errors.lastName && (
             <p className="text-red-500 text-sm mt-1">
@@ -121,7 +121,7 @@ export const DemoBookingForm: React.FC<DemoFormProps> = ({
             {...register("email")}
             type="email"
             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            placeholder="john@example.com"
+            placeholder="you@company.com"
           />
           {errors.email && (
             <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>
@@ -136,7 +136,7 @@ export const DemoBookingForm: React.FC<DemoFormProps> = ({
             {...register("phone")}
             type="tel"
             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            placeholder="+1 (555) 000-0000"
+            placeholder="+234 800 000 0000"
           />
           {errors.phone && (
             <p className="text-red-500 text-sm mt-1">{errors.phone.message}</p>
@@ -153,7 +153,7 @@ export const DemoBookingForm: React.FC<DemoFormProps> = ({
             {...register("company")}
             type="text"
             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            placeholder="Acme Corporation"
+            placeholder="Your organisation"
           />
           {errors.company && (
             <p className="text-red-500 text-sm mt-1">
@@ -171,12 +171,12 @@ export const DemoBookingForm: React.FC<DemoFormProps> = ({
             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white"
           >
             <option value="">Select your industry</option>
-            <option value="manufacturing">Manufacturing</option>
-            <option value="finance">Finance</option>
-            <option value="healthcare">Healthcare</option>
-            <option value="retail">Retail</option>
-            <option value="technology">Technology</option>
-            <option value="logistics">Logistics</option>
+            <option value="banking">Banking</option>
+            <option value="fintech">Fintech and payments</option>
+            <option value="microfinance">Microfinance</option>
+            <option value="insurance">Insurance</option>
+            <option value="lending">Consumer and business lending</option>
+            <option value="capital-markets">Capital markets</option>
             <option value="other">Other</option>
           </select>
           {errors.industry && (
@@ -229,7 +229,7 @@ export const DemoBookingForm: React.FC<DemoFormProps> = ({
           {...register("message")}
           rows={4}
           className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
-          placeholder="Tell us about your specific challenges or requirements..."
+          placeholder="Tell us about the process or operational challenge you want to discuss..."
         />
       </div>
 

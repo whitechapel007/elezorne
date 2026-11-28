@@ -8,8 +8,8 @@ export const Header = () => {
   const links = [["Home", "/"], ["About", "/about"], ["Services", "/services"], ["Case studies", "/projects"], ["Insights", "/blog"]];
   return <header className="site-header"><Link to="/" className="brand" onClick={() => setOpen(false)}><span className="brand-symbol">E</span> Elezorne</Link>
     <nav className="header-nav">{links.map(([label, href]) => <Link key={href} className={pathname === href ? "active" : ""} to={href}>{label}</Link>)}</nav>
-    <Link to="/demo" className="header-cta">Book a demo <ArrowUpRight size={15}/></Link>
+    <Link to="/demo" className="header-cta">Book a discussion <ArrowUpRight size={15}/></Link>
     <button className="header-toggle" onClick={() => setOpen(!open)} aria-label="Toggle navigation">{open ? <X/> : <Menu/>}</button>
-    {open && <nav className="mobile-nav">{links.map(([label, href]) => <Link key={href} to={href} onClick={() => setOpen(false)}>{label}</Link>)}<Link to="/demo" onClick={() => setOpen(false)}>Book a demo ↗</Link></nav>}
+    {open && <nav className="mobile-nav">{links.map(([label, href]) => <Link key={href} to={href} onClick={() => setOpen(false)}>{label}</Link>)}<Link to="/demo" onClick={() => setOpen(false)}>Book a discussion ↗</Link></nav>}
   </header>;
 };

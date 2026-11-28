@@ -83,7 +83,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
             {...register("firstName")}
             type="text"
             className="w-full px-4 py-3 border border-primary-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:border-transparent transition-all duration-300 hover:border-primary-300"
-            placeholder="John"
+            placeholder="Ada"
           />
           {errors.firstName && (
             <p className="text-red-500 text-sm mt-2 font-medium">
@@ -100,7 +100,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
             {...register("lastName")}
             type="text"
             className="w-full px-4 py-3 border border-primary-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:border-transparent transition-all duration-300 hover:border-primary-300"
-            placeholder="Doe"
+            placeholder="Okafor"
           />
           {errors.lastName && (
             <p className="text-red-500 text-sm mt-2 font-medium">
@@ -119,7 +119,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
             {...register("email")}
             type="email"
             className="w-full px-4 py-3 border border-primary-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:border-transparent transition-all duration-300 hover:border-primary-300"
-            placeholder="john@example.com"
+            placeholder="you@company.com"
           />
           {errors.email && (
             <p className="text-red-500 text-sm mt-2 font-medium">
@@ -136,7 +136,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
             {...register("phone")}
             type="tel"
             className="w-full px-4 py-3 border border-primary-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:border-transparent transition-all duration-300 hover:border-primary-300"
-            placeholder="+1 (555) 000-0000"
+            placeholder="+234 800 000 0000"
           />
           {errors.phone && (
             <p className="text-red-500 text-sm mt-2 font-medium">
@@ -154,7 +154,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
           {...register("company")}
           type="text"
           className="w-full px-4 py-3 border border-primary-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:border-transparent transition-all duration-300 hover:border-primary-300"
-          placeholder="Acme Corporation"
+            placeholder="Your organisation"
         />
         {errors.company && (
           <p className="text-red-500 text-sm mt-2 font-medium">
@@ -171,7 +171,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
           {...register("message")}
           rows={5}
           className="w-full px-4 py-3 border border-primary-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:border-transparent transition-all duration-300 hover:border-primary-300 resize-none"
-          placeholder="Tell us about your business challenges and how we can help..."
+          placeholder="Tell us about the process you want to improve..."
         />
         {errors.message && (
           <p className="text-red-500 text-sm mt-2 font-medium">
