@@ -75,7 +75,7 @@ The website has been built with modern technologies:
 
 ### Pages Included
 
-1. **Home** (`/`) - Elezorne overview, process focus, platform, pricing/support overview and training entry point
+1. **Home** (`/`) - ERP-focused introduction, interactive Odoo/Sage module explainer, industry workflow examples, editable manual-data-entry time-cost estimate, seven-stage delivery approach, services, support options and training CTA
 2. **Solutions** (`/solutions`) - ERP modules, Odoo/Sage context and a seven-stage implementation journey
 3. **Services** (`/services`) - Consulting, ERP implementation, cloud hosting, custom development, merchandise supply, quote model and care options
 4. **Training** (`/training`) - Role-based system learning, formats and outcomes
