@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Mail, Phone, MessageCircle } from "lucide-react";
+import logo from "../assets/logo.jpeg";
 
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -9,7 +10,7 @@ export const Footer = () => {
       <div className="footer-top">
         <div>
           <Link to="/" className="brand">
-            <span className="brand-symbol">E</span> Elezorne
+            <img className="brand-logo" src={logo} alt="" /> Elezorne
           </Link>
           <p className="footer-blurb">
             Elezorne Nigeria Limited supports organisations across Nigeria with ERP implementation, custom software, business consulting and general merchandise supply.

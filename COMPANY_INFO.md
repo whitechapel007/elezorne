@@ -125,10 +125,10 @@ The website uses the brand colors throughout:
 
 ### Content to Add (Next Steps)
 
-1. **Company Logo Image**
-   - Location: `public/images/logo.png`
-   - Recommended size: 500x500px
-   - Format: PNG with transparency
+1. **Company Logo**
+   - Current asset: `src/assets/logo.jpeg`
+   - Used in the site header, footer and browser favicon
+   - JPEG has a black background; preserve its aspect ratio and avoid transparency assumptions
 
 2. **Company Story & Team**
    - Add team member photos and bios

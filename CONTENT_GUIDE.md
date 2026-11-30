@@ -112,7 +112,7 @@ To customize colors globally, modify Tailwind classes in component files.
 - Hero images: 16:9 aspect ratio recommended
 - Project images: 1200x800px or similar
 - Team photos: Square (400x400px)
-- Logo: PNG with transparent background
+- Logo: `src/assets/logo.jpeg`; keep the JPEG background and aspect ratio in mind
 
 Do not reuse AGL Consulting's images or show its partner logos as Elezorne's. Add Elezorne's own product/partner marks only after confirming usage rights and the relationship.
 
