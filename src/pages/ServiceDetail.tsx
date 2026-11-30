@@ -19,7 +19,7 @@ const serviceContent: Record<string, ServiceContent> = {
     kicker: "CLOUD HOSTING AND INFRASTRUCTURE",
     title: "Reliable cloud hosting for modern business operations.",
     intro: "Business applications should be accessible and ready to support the way your organisation works. Elezorne helps plan and manage hosting environments for ERP and other business applications.",
-    body: "We assess application needs, authorised users, capacity, performance and budget to define an appropriate hosting approach. The hosting environment, security controls, recovery plan and ongoing responsibilities are agreed for the project.",
+    body: "We assess application needs, authorised users, capacity, performance and budget to define an appropriate hosting approach. Our services are designed to establish secure, reliable environments that support accessibility, business continuity and operational flexibility. Hosting configuration, security controls, recovery plans and ongoing responsibilities are agreed for each project.",
     featuresHeading: "Cloud hosting services",
     features: ["Odoo ERP hosting", "Sage and business application hosting where supported", "Cloud server deployment and configuration", "Application and database hosting", "Server setup and management", "Backup and recovery planning", "System monitoring and maintenance", "Technical support and infrastructure optimisation"],
     process: ["Review applications, user needs and current infrastructure", "Plan hosting capacity and deployment requirements", "Configure server, application and database environments", "Agree backup, recovery, access and support responsibilities", "Deploy and validate the environment", "Maintain and review infrastructure as requirements change"],

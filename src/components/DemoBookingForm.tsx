@@ -25,6 +25,7 @@ const industries = ["Financial services", "Manufacturing", "Distribution and who
 const services = [
   ["erp", "ERP implementation (Odoo or Sage)"],
   ["consulting", "Business consulting"],
+  ["outsourcing", "Business process outsourcing"],
   ["development", "Custom software or integration"],
   ["cloud", "Cloud hosting and infrastructure"],
   ["training", "ERP or system training"],

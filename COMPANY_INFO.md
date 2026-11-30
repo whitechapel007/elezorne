@@ -5,15 +5,21 @@
 ## Company Overview
 
 **Legal Name:** ELEZORNE Nigeria Limited
-**Industry:** Business Process Optimization & Operational Consulting
+**Tagline:** Technology. Solutions. Growth.
+**Company Description:** Nigerian business and technology solutions company
+**Industry:** Business and Technology Solutions
 **Location:** Abuja, FCT, Nigeria
 **Founded:** [Year to be confirmed]
+
+**Mission:** Provide reliable technology and business solutions that empower organisations to improve efficiency, optimise operations and achieve sustainable growth.
+**Vision:** Become a leading business and technology solutions company recognised for innovation, professionalism, service excellence and lasting value to clients across Nigeria and beyond.
+**Core values:** Integrity, excellence, innovation, customer focus, reliability and professionalism.
 
 ### Current Service Positioning
 
 Elezorne's website presents these service areas:
 
-- ERP implementation and configuration using Odoo and Sage solutions
+- ERP implementation and configuration using Odoo and Sage solutions; Elezorne identifies itself as an Odoo partner and a Sage ERP implementation provider
 - Cloud hosting and infrastructure planning, including scoped server provisioning and network configuration
 - Business consulting and process improvement
 - Custom software, workflow automation and integrations
@@ -22,7 +28,7 @@ Elezorne's website presents these service areas:
 - Business process outsourcing for agreed finance/accounting, HR or payroll activities
 - Business process reengineering, IT infrastructure, project management, and specified computer hardware/software sourcing
 
-Training is described as practical and role-based. Delivery formats, modules and post-launch support are agreed per engagement. Cloud provider, architecture, security controls, backups, availability, data location and management responsibilities must be defined per proposal. Do not claim vendor certification, formal partner badges, fixed support hours, response SLAs, implementation statistics, client results or fixed prices unless Elezorne confirms them.
+Training is described as practical and role-based. Delivery formats, modules and post-launch support are agreed per engagement. Cloud provider, architecture, security controls, backups, availability, data location and management responsibilities must be defined per proposal. Elezorne's current profile states Odoo partner status; do not upgrade this to Gold partner, certified experts or other accreditation claims without evidence. Do not claim fixed support hours, response SLAs, implementation statistics, client results or fixed prices unless Elezorne confirms them.
 
 Growth Stack's Odoo Gold Partner badge, NITDA/NDPC/CPN/OGISP/NRS registrations and accreditations, Lenovo and BOP Alliance badges, awards, ICAN relationship, press mentions and Lagos/Abuja office details belong to Growth Stack. They are not Elezorne credentials, endorsements or locations and must not appear on Elezorne's site without separate verification and authorization. The About page instead explains Elezorne's project-level approach to accountability and compliance-aware delivery.
 
@@ -75,12 +81,15 @@ The website has been built with modern technologies:
 
 ### Pages Included
 
-1. **Home** (`/`) - ERP-focused introduction, interactive Odoo/Sage module explainer, industry workflow examples, editable manual-data-entry time-cost estimate, seven-stage delivery approach, services, support options and training CTA
-2. **Solutions** (`/solutions`) - ERP modules, Odoo/Sage context and a seven-stage implementation journey
-3. **Services** (`/services`) - Consulting, ERP implementation, cloud hosting, custom development, merchandise supply, quote model and care options
+1. **Home** (`/`) - Company introduction, Odoo/Sage positioning, interactive module explainer, industry examples, core services, six-step approach, support options and training CTA
+2. **Solutions** (`/solutions`) - ERP modules, Odoo partner and Sage implementation context, product families and implementation approach
+3. **Services** (`/services`) - Integrated overview with dedicated ERP, cloud hosting, software development and general merchandise pages
 4. **Training** (`/training`) - Role-based system learning, formats and outcomes
 5. **About** (`/about`) - Elezorne's purpose and way of working; no invented founding story
-6. **Contact** (`/contact`) and **Discovery** (`/demo`) - Enquiry and booking paths
+6. **Contact** (`/contact`) and **Discovery** (`/demo`) - Enquiry and consultation request paths
+7. **Service detail pages** (`/erp-solutions`, `/cloud-hosting`, `/software-development`, `/general-merchandise`) - Individual scope, capabilities, delivery steps and enquiry CTA
+
+The current company profile is the primary content source for the brand tagline, mission, vision, values, Odoo partner status and service descriptions. It names Elezorne as an Odoo partner, but does not claim Odoo Gold status, certifications or implementation metrics. Existing company contact details remain in use where the profile contains placeholders.
 
 Case Studies and Insights are not in the active navigation or router while approved case material is unavailable. Do not restore case claims without client approval and evidence.
 

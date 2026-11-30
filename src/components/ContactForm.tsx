@@ -24,6 +24,7 @@ interface ContactFormProps {
 const serviceOptions = [
   ["erp", "ERP implementation (Odoo or Sage)"],
   ["consulting", "Business consulting"],
+  ["outsourcing", "Business process outsourcing (finance, HR or payroll)"],
   ["development", "Custom software or integration"],
   ["cloud", "Cloud hosting and infrastructure"],
   ["training", "ERP or system training"],
