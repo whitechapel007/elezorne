@@ -1,194 +1,84 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { motion } from "framer-motion";
-import { Check } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
+import { ArrowUpRight, Check } from "lucide-react";
 import { ContactFormData } from "../types";
+import { sendLeadToWhatsApp } from "../utils/whatsapp";
 
 const contactSchema = z.object({
-  firstName: z.string().min(2, "First name is required"),
-  lastName: z.string().min(2, "Last name is required"),
-  email: z.string().email("Valid email is required"),
-  phone: z.string().min(10, "Valid phone number is required"),
-  company: z.string().min(2, "Company name is required"),
-  message: z.string().min(10, "Message must be at least 10 characters"),
+  name: z.string().trim().min(2, "Please enter your name"),
+  email: z.string().trim().email("Please enter a valid email address"),
+  service: z.string(),
+  company: z.string(),
+  phone: z.string(),
+  message: z.string(),
 });
 
 interface ContactFormProps {
-  onSubmit?: (data: ContactFormData) => void;
+  onSubmit?: (data: ContactFormData) => Promise<void> | void;
   className?: string;
 }
 
-export const ContactForm: React.FC<ContactFormProps> = ({
-  onSubmit,
-  className = "",
-}) => {
-  const [submitted, setSubmitted] = useState(false);
+const serviceOptions = [
+  ["erp", "ERP implementation (Odoo or Sage)"],
+  ["consulting", "Business consulting"],
+  ["development", "Custom software or integration"],
+  ["cloud", "Cloud hosting and infrastructure"],
+  ["training", "ERP or system training"],
+  ["support", "Ongoing system support"],
+  ["supply", "General merchandise supply"],
+  ["other", "Something else"],
+];
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-    reset,
-  } = useForm<ContactFormData>({
+export const ContactForm = ({ onSubmit, className = "" }: ContactFormProps) => {
+  const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const [searchParams] = useSearchParams();
+  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
+    defaultValues: { name: "", email: "", service: searchParams.get("service") ?? "", company: "", phone: "", message: "" },
   });
 
-  const onFormSubmit = async (data: ContactFormData) => {
+  const submit = async (data: ContactFormData) => {
+    setSubmitError("");
     try {
       if (onSubmit) {
         await onSubmit(data);
-      } else {
-        console.log("Form data:", data);
+        setSubmitted(true);
+        return;
       }
-      setSubmitted(true);
-      reset();
-      setTimeout(() => setSubmitted(false), 5000);
-    } catch (error) {
-      console.error("Form submission error:", error);
+
+      const message = [
+        "Hello Elezorne, I’d like to discuss a business requirement.",
+        `Name: ${data.name}`,
+        `Email: ${data.email}`,
+        data.company && `Organisation: ${data.company}`,
+        data.phone && `Phone: ${data.phone}`,
+        data.service && `Area of interest: ${serviceOptions.find(([value]) => value === data.service)?.[1] ?? data.service}`,
+        data.message && `What I need help with: ${data.message}`,
+      ].filter(Boolean).join("\n");
+      sendLeadToWhatsApp(message);
+    } catch {
+      setSubmitError("We couldn’t prepare your enquiry. Please email ceo@elezornenig.com or call +234 812 297 8069.");
     }
   };
 
   return (
-    <motion.form
-      onSubmit={handleSubmit(onFormSubmit)}
-      className={`space-y-6 ${className}`}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6 }}
-    >
-      {submitted && (
-        <motion.div
-          className="bg-green-50 border border-green-300 text-green-800 px-4 py-4 rounded-lg flex items-start gap-3"
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0 }}
-        >
-          <Check size={20} className="mt-0.5 flex-shrink-0" />
-          <div>
-            <p className="font-semibold">Message sent successfully!</p>
-            <p className="text-sm text-green-700">We'll contact you shortly.</p>
-          </div>
-        </motion.div>
-      )}
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div>
-          <label className="block text-sm font-semibold text-primary-900 mb-2">
-            First Name
-          </label>
-          <input
-            {...register("firstName")}
-            type="text"
-            className="w-full px-4 py-3 border border-primary-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:border-transparent transition-all duration-300 hover:border-primary-300"
-            placeholder="Ada"
-          />
-          {errors.firstName && (
-            <p className="text-red-500 text-sm mt-2 font-medium">
-              {errors.firstName.message}
-            </p>
-          )}
-        </div>
-
-        <div>
-          <label className="block text-sm font-semibold text-primary-900 mb-2">
-            Last Name
-          </label>
-          <input
-            {...register("lastName")}
-            type="text"
-            className="w-full px-4 py-3 border border-primary-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:border-transparent transition-all duration-300 hover:border-primary-300"
-            placeholder="Okafor"
-          />
-          {errors.lastName && (
-            <p className="text-red-500 text-sm mt-2 font-medium">
-              {errors.lastName.message}
-            </p>
-          )}
-        </div>
+    <form onSubmit={handleSubmit(submit)} className={`lead-form ${className}`}>
+      {submitted && <div className="lead-success" role="status"><Check size={19}/><span>Your enquiry has been sent to Elezorne.</span></div>}
+      <div className="lead-form-grid">
+        <label className="lead-field"><span>Name <b>Required</b></span><input {...register("name")} autoComplete="name" placeholder="Your name" required aria-invalid={!!errors.name} />{errors.name && <small role="alert">{errors.name.message}</small>}</label>
+        <label className="lead-field"><span>Work email <b>Required</b></span><input {...register("email")} type="email" autoComplete="email" placeholder="you@company.com" required aria-invalid={!!errors.email}/>{errors.email && <small role="alert">{errors.email.message}</small>}</label>
+        <label className="lead-field"><span>What do you need help with?</span><select {...register("service")}><option value="">Select a service (optional)</option>{serviceOptions.map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label>
+        <label className="lead-field"><span>Organisation <em>Optional</em></span><input {...register("company")} autoComplete="organization" placeholder="Company or organisation"/></label>
+        <label className="lead-field"><span>Phone <em>Optional</em></span><input {...register("phone")} type="tel" autoComplete="tel" placeholder="+234 800 000 0000"/></label>
       </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div>
-          <label className="block text-sm font-semibold text-primary-900 mb-2">
-            Email Address
-          </label>
-          <input
-            {...register("email")}
-            type="email"
-            className="w-full px-4 py-3 border border-primary-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:border-transparent transition-all duration-300 hover:border-primary-300"
-            placeholder="you@company.com"
-          />
-          {errors.email && (
-            <p className="text-red-500 text-sm mt-2 font-medium">
-              {errors.email.message}
-            </p>
-          )}
-        </div>
-
-        <div>
-          <label className="block text-sm font-semibold text-primary-900 mb-2">
-            Phone Number
-          </label>
-          <input
-            {...register("phone")}
-            type="tel"
-            className="w-full px-4 py-3 border border-primary-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:border-transparent transition-all duration-300 hover:border-primary-300"
-            placeholder="+234 800 000 0000"
-          />
-          {errors.phone && (
-            <p className="text-red-500 text-sm mt-2 font-medium">
-              {errors.phone.message}
-            </p>
-          )}
-        </div>
-      </div>
-
-      <div>
-        <label className="block text-sm font-semibold text-primary-900 mb-2">
-          Company Name
-        </label>
-        <input
-          {...register("company")}
-          type="text"
-          className="w-full px-4 py-3 border border-primary-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:border-transparent transition-all duration-300 hover:border-primary-300"
-            placeholder="Your organisation"
-        />
-        {errors.company && (
-          <p className="text-red-500 text-sm mt-2 font-medium">
-            {errors.company.message}
-          </p>
-        )}
-      </div>
-
-      <div>
-        <label className="block text-sm font-semibold text-primary-900 mb-2">
-          Message
-        </label>
-        <textarea
-          {...register("message")}
-          rows={5}
-          className="w-full px-4 py-3 border border-primary-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:border-transparent transition-all duration-300 hover:border-primary-300 resize-none"
-          placeholder="Tell us about the process you want to improve..."
-        />
-        {errors.message && (
-          <p className="text-red-500 text-sm mt-2 font-medium">
-            {errors.message.message}
-          </p>
-        )}
-      </div>
-
-      <motion.button
-        type="submit"
-        disabled={isSubmitting}
-        className="w-full bg-secondary-600 hover:bg-secondary-700 disabled:bg-primary-300 text-white font-semibold py-3 rounded-lg transition-all duration-300 shadow-soft hover:shadow-medium active:scale-95"
-        whileHover={{ scale: 1.01 }}
-        whileTap={{ scale: 0.98 }}
-      >
-        {isSubmitting ? "Sending..." : "Send Message"}
-      </motion.button>
-    </motion.form>
+      <label className="lead-field"><span>Anything else we should know? <em>Optional</em></span><textarea {...register("message")} rows={4} placeholder="A short description of the goal, process or challenge is helpful."/></label>
+      {submitError && <p className="lead-error" role="alert">{submitError}</p>}
+      <button type="submit" className="lead-submit" disabled={isSubmitting}>{isSubmitting ? "Preparing enquiry…" : <>Continue to WhatsApp <ArrowUpRight size={16}/></>}</button>
+      <p className="lead-privacy">Your message opens in WhatsApp for you to review and send. You can also email <a href="mailto:ceo@elezornenig.com">ceo@elezornenig.com</a>.</p>
+    </form>
   );
 };

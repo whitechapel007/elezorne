@@ -88,7 +88,7 @@ Case Studies and Insights are not in the active navigation or router while appro
 ### In Header
 - Logo displays "ELEZORNE" with brand gradient
 - Navigation links to all main pages
-- "Book a Demo" CTA button with brand colors
+- "Request a consultation" CTA button with brand colors
 
 ### In Footer
 - Full company name: ELEZORNE Nigeria Limited

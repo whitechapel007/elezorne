@@ -197,12 +197,9 @@ Create a folder for images:
 ```
 public/
 ├── images/
-│   ├── logo.png
 │   ├── hero.jpg
-│   ├── projects/
-│   │   ├── project1.jpg
-│   │   ├── project2.jpg
-│   │   └── ...
+│   ├── solutions/
+│   ├── training/
 │   └── team/
 │       ├── member1.jpg
 │       └── ...

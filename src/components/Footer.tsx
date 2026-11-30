@@ -20,8 +20,6 @@ export const Footer = () => {
               <MessageCircle size={20} />
             </a>
             <a href="https://www.linkedin.com/company/elezorne/" target="_blank" rel="noopener noreferrer" title="LinkedIn">LinkedIn</a>
-            <span>YouTube</span>
-            <span>Instagram</span>
           </div>
         </div>
 
@@ -35,7 +33,7 @@ export const Footer = () => {
             <a href="/#platform">Platform</a>
             <a href="/#pricing">Pricing and support</a>
             <Link to="/contact">Contact Us</Link>
-            <Link to="/demo">Book a Demo</Link>
+            <Link to="/demo">Request a consultation</Link>
           </div>
 
           <div>
@@ -77,7 +75,7 @@ export const Footer = () => {
             </div>
 
             <Link to="/demo" className="mt-4 inline-block bg-gradient-to-r from-brand-gold to-brand-darkGreen text-white px-4 py-2 rounded-lg font-semibold hover:opacity-90 transition-opacity">
-              Schedule a Demo
+              Request a consultation
             </Link>
           </div>
         </div>

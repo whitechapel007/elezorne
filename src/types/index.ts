@@ -1,21 +1,19 @@
 export interface ContactFormData {
-  firstName: string;
-  lastName: string;
+  name: string;
   email: string;
   phone: string;
   company: string;
+  service: string;
   message: string;
 }
 
 export interface DemoBookingData {
-  firstName: string;
-  lastName: string;
+  name: string;
   email: string;
   phone: string;
   company: string;
   industry: string;
-  preferredDate: string;
-  preferredTime: string;
+  service: string;
   message: string;
 }
 

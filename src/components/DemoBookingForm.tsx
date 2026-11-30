@@ -1,247 +1,85 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { motion } from "framer-motion";
+import { ArrowUpRight, Check } from "lucide-react";
 import { DemoBookingData } from "../types";
+import { sendLeadToWhatsApp } from "../utils/whatsapp";
 
 const demoSchema = z.object({
-  firstName: z.string().min(2, "First name is required"),
-  lastName: z.string().min(2, "Last name is required"),
-  email: z.string().email("Valid email is required"),
-  phone: z.string().min(10, "Valid phone number is required"),
-  company: z.string().min(2, "Company name is required"),
-  industry: z.string().min(2, "Industry is required"),
-  preferredDate: z.string().min(1, "Preferred date is required"),
-  preferredTime: z.string().min(1, "Preferred time is required"),
-  message: z.string().default(""),
+  name: z.string().trim().min(2, "Please enter your name"),
+  email: z.string().trim().email("Please enter a valid email address"),
+  company: z.string(),
+  phone: z.string(),
+  industry: z.string(),
+  service: z.string(),
+  message: z.string(),
 });
 
 interface DemoFormProps {
-  onSubmit?: (data: DemoBookingData) => void;
+  onSubmit?: (data: DemoBookingData) => Promise<void> | void;
   className?: string;
 }
 
-export const DemoBookingForm: React.FC<DemoFormProps> = ({
-  onSubmit,
-  className = "",
-}) => {
-  const [submitted, setSubmitted] = useState(false);
+const industries = ["Financial services", "Manufacturing", "Distribution and wholesale", "Retail", "Healthcare", "Energy and utilities", "Construction", "Professional services", "Public sector", "Other"];
+const services = [
+  ["erp", "ERP implementation (Odoo or Sage)"],
+  ["consulting", "Business consulting"],
+  ["development", "Custom software or integration"],
+  ["cloud", "Cloud hosting and infrastructure"],
+  ["training", "ERP or system training"],
+  ["supply", "General merchandise supply"],
+  ["other", "Not sure yet"],
+];
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-    reset,
-  } = useForm({
+export const DemoBookingForm = ({ onSubmit, className = "" }: DemoFormProps) => {
+  const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<DemoBookingData>({
     resolver: zodResolver(demoSchema),
+    defaultValues: { name: "", email: "", company: "", phone: "", industry: "", service: "", message: "" },
   });
 
-  const onFormSubmit = async (data: any) => {
+  const submit = async (data: DemoBookingData) => {
+    setSubmitError("");
     try {
       if (onSubmit) {
-        await onSubmit({
-          ...data,
-          message: data.message || "",
-        });
-      } else {
-        console.log("Demo booking data:", data);
+        await onSubmit(data);
+        setSubmitted(true);
+        return;
       }
-      setSubmitted(true);
-      reset();
-      setTimeout(() => setSubmitted(false), 5000);
-    } catch (error) {
-      console.error("Form submission error:", error);
+
+      const message = [
+        "Hello Elezorne, I’d like to request a discovery conversation.",
+        `Name: ${data.name}`,
+        `Email: ${data.email}`,
+        data.company && `Organisation: ${data.company}`,
+        data.phone && `Phone: ${data.phone}`,
+        data.industry && `Industry: ${data.industry}`,
+        data.service && `Area of interest: ${services.find(([value]) => value === data.service)?.[1] ?? data.service}`,
+        data.message && `Context: ${data.message}`,
+      ].filter(Boolean).join("\n");
+      sendLeadToWhatsApp(message);
+    } catch {
+      setSubmitError("We couldn’t prepare your request. Please email ceo@elezornenig.com or call +234 812 297 8069.");
     }
   };
 
   return (
-    <motion.form
-      onSubmit={handleSubmit(onFormSubmit)}
-      className={`space-y-6 ${className}`}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6 }}
-    >
-      {submitted && (
-        <motion.div
-          className="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-lg"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-        >
-          Thank you! Your demo request has been received. We'll contact you
-          shortly to confirm.
-        </motion.div>
-      )}
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            First Name
-          </label>
-          <input
-            {...register("firstName")}
-            type="text"
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            placeholder="Ada"
-          />
-          {errors.firstName && (
-            <p className="text-red-500 text-sm mt-1">
-              {errors.firstName.message}
-            </p>
-          )}
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Last Name
-          </label>
-          <input
-            {...register("lastName")}
-            type="text"
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            placeholder="Okafor"
-          />
-          {errors.lastName && (
-            <p className="text-red-500 text-sm mt-1">
-              {errors.lastName.message}
-            </p>
-          )}
-        </div>
+    <form onSubmit={handleSubmit(submit)} className={`lead-form ${className}`}>
+      {submitted && <div className="lead-success" role="status"><Check size={19}/><span>Your request has been sent to Elezorne. They’ll follow up to agree a time.</span></div>}
+      <div className="lead-form-grid">
+        <label className="lead-field"><span>Name <b>Required</b></span><input {...register("name")} autoComplete="name" placeholder="Your name" required aria-invalid={!!errors.name}/>{errors.name && <small role="alert">{errors.name.message}</small>}</label>
+        <label className="lead-field"><span>Work email <b>Required</b></span><input {...register("email")} type="email" autoComplete="email" placeholder="you@company.com" required aria-invalid={!!errors.email}/>{errors.email && <small role="alert">{errors.email.message}</small>}</label>
+        <label className="lead-field"><span>Organisation <em>Optional</em></span><input {...register("company")} autoComplete="organization" placeholder="Company or organisation"/></label>
+        <label className="lead-field"><span>Phone <em>Optional</em></span><input {...register("phone")} type="tel" autoComplete="tel" placeholder="+234 800 000 0000"/></label>
+        <label className="lead-field"><span>Industry <em>Optional</em></span><select {...register("industry")}><option value="">Select your industry</option>{industries.map((industry)=><option key={industry} value={industry}>{industry}</option>)}</select></label>
+        <label className="lead-field"><span>What would you like to discuss? <em>Optional</em></span><select {...register("service")}><option value="">Select a service</option>{services.map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label>
       </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Email
-          </label>
-          <input
-            {...register("email")}
-            type="email"
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            placeholder="you@company.com"
-          />
-          {errors.email && (
-            <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>
-          )}
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Phone
-          </label>
-          <input
-            {...register("phone")}
-            type="tel"
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            placeholder="+234 800 000 0000"
-          />
-          {errors.phone && (
-            <p className="text-red-500 text-sm mt-1">{errors.phone.message}</p>
-          )}
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Company
-          </label>
-          <input
-            {...register("company")}
-            type="text"
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            placeholder="Your organisation"
-          />
-          {errors.company && (
-            <p className="text-red-500 text-sm mt-1">
-              {errors.company.message}
-            </p>
-          )}
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Industry
-          </label>
-          <select
-            {...register("industry")}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white"
-          >
-            <option value="">Select your industry</option>
-            <option value="banking">Banking</option>
-            <option value="fintech">Fintech and payments</option>
-            <option value="microfinance">Microfinance</option>
-            <option value="insurance">Insurance</option>
-            <option value="lending">Consumer and business lending</option>
-            <option value="capital-markets">Capital markets</option>
-            <option value="other">Other</option>
-          </select>
-          {errors.industry && (
-            <p className="text-red-500 text-sm mt-1">
-              {errors.industry.message}
-            </p>
-          )}
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Preferred Date
-          </label>
-          <input
-            {...register("preferredDate")}
-            type="date"
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-          />
-          {errors.preferredDate && (
-            <p className="text-red-500 text-sm mt-1">
-              {errors.preferredDate.message}
-            </p>
-          )}
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Preferred Time
-          </label>
-          <input
-            {...register("preferredTime")}
-            type="time"
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-          />
-          {errors.preferredTime && (
-            <p className="text-red-500 text-sm mt-1">
-              {errors.preferredTime.message}
-            </p>
-          )}
-        </div>
-      </div>
-
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">
-          Additional Notes (Optional)
-        </label>
-        <textarea
-          {...register("message")}
-          rows={4}
-          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
-          placeholder="Tell us about the process or operational challenge you want to discuss..."
-        />
-      </div>
-
-      <motion.button
-        type="submit"
-        disabled={isSubmitting}
-        className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white font-semibold py-3 rounded-lg transition-colors duration-200"
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
-      >
-        {isSubmitting ? "Booking Demo..." : "Book Your Demo"}
-      </motion.button>
-    </motion.form>
+      <label className="lead-field"><span>Brief context <em>Optional</em></span><textarea {...register("message")} rows={4} placeholder="What are you trying to improve or put in place?"/></label>
+      {submitError && <p className="lead-error" role="alert">{submitError}</p>}
+      <button type="submit" className="lead-submit" disabled={isSubmitting}>{isSubmitting ? "Preparing request…" : <>Request a discovery call <ArrowUpRight size={16}/></>}</button>
+      <p className="lead-privacy">This is a request, not a confirmed appointment. WhatsApp opens with your details for you to review and send; Elezorne will follow up to agree a time. Prefer email? <a href="mailto:ceo@elezornenig.com">ceo@elezornenig.com</a>.</p>
+    </form>
   );
 };
