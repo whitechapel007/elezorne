@@ -5,7 +5,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 export const Header = () => {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
-  const links = [["Home", "/"], ["About", "/about"], ["Services", "/services"], ["Case studies", "/projects"], ["Insights", "/blog"]];
+  const links = [["Home", "/"], ["Solutions", "/solutions"], ["Services", "/services"], ["Training", "/training"], ["About", "/about"], ["Contact", "/contact"]];
   return <header className="site-header"><Link to="/" className="brand" onClick={() => setOpen(false)}><span className="brand-symbol">E</span> Elezorne</Link>
     <nav className="header-nav">{links.map(([label, href]) => <Link key={href} className={pathname === href ? "active" : ""} to={href}>{label}</Link>)}</nav>
     <Link to="/demo" className="header-cta">Book a discussion <ArrowUpRight size={15}/></Link>

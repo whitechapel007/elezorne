@@ -1,6 +1,6 @@
 # ELEZORNE Company Information
 
-**Last Updated:** November 28, 2026
+**Last Updated:** November 30, 2026
 
 ## Company Overview
 
@@ -8,6 +8,18 @@
 **Industry:** Business Process Optimization & Operational Consulting
 **Location:** Abuja, FCT, Nigeria
 **Founded:** [Year to be confirmed]
+
+### Current Service Positioning
+
+Elezorne's website presents these service areas:
+
+- ERP implementation and configuration using Odoo and Sage solutions
+- Business consulting and process improvement
+- Custom software, workflow automation and integrations
+- General merchandise sourcing and supply to agreed requirements
+- ERP and business-system user training, scoped to the selected system and team needs
+
+Training is described as practical and role-based. Delivery formats, modules and post-launch support are agreed per engagement. Do not claim vendor certification, formal partner badges, fixed support hours, response SLAs, implementation statistics, client results or fixed prices unless Elezorne confirms them.
 
 ## Brand Identity
 
@@ -50,12 +62,14 @@ The website has been built with modern technologies:
 
 ### Pages Included
 
-1. **Home Page** - Hero section with company overview, features, and CTAs
-2. **About Page** - Company story, mission, vision, and values
-3. **Services Page** - Detailed service offerings with benefits
-4. **Projects/Case Studies** - Portfolio of completed work
-5. **Contact Page** - Contact form and business information
-6. **Demo Booking** - Dedicated booking page for discovery sessions
+1. **Home** (`/`) - Elezorne overview, process focus, platform, pricing/support overview and training entry point
+2. **Solutions** (`/solutions`) - ERP modules, Odoo/Sage context and a seven-stage implementation journey
+3. **Services** (`/services`) - Consulting, ERP implementation, custom development, merchandise supply, quote model and care options
+4. **Training** (`/training`) - Role-based system learning, formats and outcomes
+5. **About** (`/about`) - Elezorne's purpose and way of working; no invented founding story
+6. **Contact** (`/contact`) and **Discovery** (`/demo`) - Enquiry and booking paths
+
+Case Studies and Insights are not in the active navigation or router while approved case material is unavailable. Do not restore case claims without client approval and evidence.
 
 ### Website Features
 - ✅ Fully responsive (mobile, tablet, desktop)
@@ -64,6 +78,7 @@ The website has been built with modern technologies:
 - ✅ Contact form with validation
 - ✅ Demo booking form
 - ✅ WhatsApp integration ready
+- ✅ LinkedIn company page linked in footer: https://www.linkedin.com/company/elezorne/
 - ✅ SEO-optimized structure
 - ✅ Fast performance (Vite + Framer Motion)
 - ✅ Accessibility standards compliant
@@ -84,7 +99,7 @@ The website has been built with modern technologies:
   - Phone numbers (both)
   - WhatsApp contact
   - Physical address in Abuja
-- Social media placeholder (LinkedIn, YouTube, Instagram, WhatsApp)
+- LinkedIn company page and WhatsApp; other social channels remain unlinked until URLs are supplied
 - Copyright notice
 
 ### In Contact Page
@@ -119,12 +134,12 @@ The website uses the brand colors throughout:
    - Add team member photos and bios
    - Add company history/story
 
-3. **Services Details**
-   - Add specific service descriptions
-   - Add service pricing (if applicable)
-   - Add implementation timeline
+3. **Commercial and delivery details**
+   - Confirm service prices, licensing arrangements and payment terms
+   - Confirm support channels, service hours, allowances, response targets and review cadence before publishing them as commitments
+   - Confirm which implementation activities and training formats are routinely available
 
-4. **Case Studies/Projects**
+4. **Case Studies/Projects (optional future page)**
    - Add project descriptions
    - Add client logos (with permission)
    - Add measurable results

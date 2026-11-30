@@ -3,7 +3,9 @@ import { useEffect } from "react";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { Home } from "./pages/Home";
-import { AboutPage, Article, Blog, CaseDetail, CaseStudiesPage, ContactPage, DemoPage, NotFound, ServiceDetail, ServicesPage } from "./pages/ContentPages";
+import { AboutPage, ContactPage, DemoPage, NotFound, ServicesPage } from "./pages/ContentPages";
+import { SolutionsPage } from "./pages/Solutions";
+import { TrainingPage } from "./pages/Training";
 
 function ScrollAnimations() {
   const { pathname } = useLocation();
@@ -45,12 +47,9 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<AboutPage />} />
+            <Route path="/solutions" element={<SolutionsPage />} />
             <Route path="/services" element={<ServicesPage />} />
-            <Route path="/services/:slug" element={<ServiceDetail />} />
-            <Route path="/projects" element={<CaseStudiesPage />} />
-            <Route path="/projects/:slug" element={<CaseDetail />} />
-            <Route path="/blog" element={<Blog />} />
-            <Route path="/blog/:id" element={<Article />} />
+            <Route path="/training" element={<TrainingPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/demo" element={<DemoPage />} />
             <Route path="*" element={<NotFound />} />

@@ -21,28 +21,22 @@
 - [ ] Team member bios/expertise
 - [ ] Team member photos
 
-### Services
-- [ ] Specific service names (keep or customize the 4 provided)
-- [ ] Service descriptions
-- [ ] Service benefits/outcomes
-- [ ] Service pricing (if applicable)
+### Services, Solutions and Training
+- [x] Elezorne service areas: ERP implementation, custom development, business consulting, and general merchandise supply
+- [x] ERP solution modules and a seven-stage implementation journey
+- [x] ERP and business-system training page with role-based topics and delivery formats
+- [ ] Confirm actual prices, licensing, support channels, service hours and response targets before publishing commercial commitments
+- [ ] Confirm which Odoo/Sage products and versions Elezorne currently implements
 
-### Projects/Case Studies
-- [ ] At least 3-5 real project examples
-- [ ] For each project:
-  - Client name/organization
-  - Industry/sector
-  - Business challenge description
-  - Solution provided
-  - Measurable results (ROI, cost savings, efficiency gains, etc.)
-  - Project timeline
-  - Client logo or image (if available)
-  - Project photos/screenshots (if available)
+### Proof and references (future content)
+- [ ] Collect approved client stories and publication permissions before restoring a case studies page
+- [ ] For each story, confirm the client, sector, scope, challenge, work delivered, measures and comparison period
+- [ ] Obtain permission for client names, logos, screenshots and quotes
 
 ### Homepage
-- [ ] Hero image or graphic
-- [ ] Key statistics (adjust the placeholder stats)
-- [ ] Featured services (keep or customize)
+- [ ] Approve the final hero image or graphic
+- [ ] Add only verified company metrics if Elezorne wants public statistics
+- [x] Platform, pricing/support overview and training entry points are present
 
 ### Contact Page
 - [ ] Business hours
@@ -70,26 +64,30 @@
    - Update: Hero text, stats, service descriptions
 
 3. **About Page**
-   - File: `src/pages/About.tsx`
+   - File: `src/pages/ContentPages.tsx` (`AboutPage`)
    - Update: Company story, mission, vision, team members
 
-4. **Services Page**
-   - File: `src/pages/Services.tsx`
-   - Update: Service details, challenges, solutions, benefits
+4. **Solutions Page**
+   - File: `src/pages/Solutions.tsx`
+   - Update: Module descriptions, product support, implementation stages
 
-5. **Projects Page**
-   - File: `src/pages/Projects.tsx`
-   - Update: Project list (line ~24), projects array with real data
+5. **Services Page**
+   - File: `src/pages/ContentPages.tsx` (`ServicesPage`)
+   - Update: Service scope, care options, pricing model and delivery detail
 
-6. **Contact Page**
-   - File: `src/pages/Contact.tsx`
+6. **Training Page**
+   - File: `src/pages/Training.tsx`
+   - Update: Training topics, delivery formats and learning outcomes
+
+7. **Contact Page**
+   - File: `src/pages/ContentPages.tsx` (`ContactPage`)
    - Update: Contact methods, business hours, FAQs
 
-7. **Demo Page**
-   - File: `src/pages/Demo.tsx`
+8. **Demo Page**
+   - File: `src/pages/ContentPages.tsx` (`DemoPage`)
    - Update: Demo description, benefits, FAQs
 
-8. **Footer**
+9. **Footer**
    - File: `src/components/Footer.tsx`
    - Update: Contact info, social links, quick links
 
@@ -98,9 +96,10 @@
 ## 🎨 Customization Tips
 
 ### Colors
-- Primary: Blue (#2563eb and #1e40af)
-- Secondary: Blue shades for accents
-- Neutrals: Gray scale for text and backgrounds
+- Primary: Gold (#FFD700)
+- Secondary: Dark green (#1B5E20)
+- Accent: Light green (#2E7D32)
+- Neutrals: Warm off-white and gray-green tones
 
 To customize colors globally, modify Tailwind classes in component files.
 
@@ -114,6 +113,8 @@ To customize colors globally, modify Tailwind classes in component files.
 - Project images: 1200x800px or similar
 - Team photos: Square (400x400px)
 - Logo: PNG with transparent background
+
+Do not reuse AGL Consulting's images or show its partner logos as Elezorne's. Add Elezorne's own product/partner marks only after confirming usage rights and the relationship.
 
 ### Forms
 Contact and Demo forms are pre-built and validated. To customize:

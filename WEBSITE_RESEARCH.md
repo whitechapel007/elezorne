@@ -52,6 +52,24 @@ AGL's Nigeria e-invoicing page describes ERP connector deployment, invoice creat
 
 Growth Stack's client page displays named customer logos and invites prospective buyers to request a reference call. The site uses customer stories and reference access as social proof. Elezorne should publish client names, logos, case outcomes and references only with permission.
 
+## Additional AGL pages reviewed
+
+### Solutions catalogue
+
+AGL's Solutions page groups products by business function: ERP/accounting (Sage X3, Sage 300cloud, Sage 200 Evolution and Sage 50c/Pastel); HR and payroll (Sage 300 People and VIP Premier); CRM (Sage CRM and CRM add-ons); and fleet management (Optimum Automotive). Its overview stresses solutions that scale from SME to enterprise and feature families such as multi-currency, bank reconciliation, tax reporting, payroll, HR, employee/manager self-service, recruiting, flexible transaction processing, fiscal-period controls and analytical dashboards.
+
+AGL's Sage X3 page describes finance, purchasing, sales, customer records, inventory, manufacturing, analytics and collaboration, including multi-company/site operation. Its Sage 200 Evolution page is framed around integrated accounting/business management, add-on modules and reporting. Sage 300 People is framed around HR and payroll administration, employee self-service and monitoring. Sage CRM covers accounts, leads, sales pipelines, customer service cases, marketing and reporting. Sage Business Cloud Accounting highlights invoicing, receivables follow-up and stock visibility. These product details come from AGL's pages and product descriptions; Elezorne should list only products it actually supports and confirm feature availability, editions and licensing before making specific promises.
+
+### Service catalogue and positioning
+
+AGL's service overview includes management consulting, ERP, business process outsourcing, business process reengineering, IT infrastructure, computer hardware/software sales, project management and cloud hosting, alongside management development and corporate training and technical support. Its consulting description connects finance/accounting, payroll/HRMS, CRM, procurement, inventory, warehousing, project management and business intelligence. Its BPR description emphasizes current-state and pain-point assessment, feasible change planning, training and communication, redesigned processes/roles, and monitoring progress. Its BPO description names payroll/HR and finance/accounting among areas that can be outsourced.
+
+AGL positions its ERP training as practical learning in areas such as finance, accounting, payroll, HR and CRM. It lists classroom and self-study formats, hands-on classroom, one-to-one, on-the-job, corporate and offshore training. It describes the intended outcomes as improved user proficiency and ERP adoption. These are examples of useful training modes and learning outcomes; do not claim Elezorne has AGL's facilities, locations, certification, offshore offering or support hours.
+
+### Image and visual observations
+
+AGL's Solutions page uses product logos/images to help visitors recognize software categories and then groups them by ERP/accounting, HR/payroll, CRM and fleet solutions. Its Services page uses separate service illustrations for consulting, ERP, outsourcing, process reengineering, IT infrastructure, hardware/software, project management and cloud hosting. Its ERP Training page uses a training-centre/classroom image to establish an instructor-led learning context. The pages expose image labels but not meaningful additional specifications in their text. For Elezorne, use its own platform marks and original training/service visuals; do not reuse AGL's images or imply AGL/Sage partner badges belong to Elezorne.
+
 ## Messaging opportunities for Elezorne
 
 - Explain the platform in terms of connected functions and the actual workflows Elezorne configures; avoid claiming a proprietary platform if Elezorne implements third-party ERP products.
@@ -61,6 +79,16 @@ Growth Stack's client page displays named customer logos and invites prospective
 - Offer support levels only after Elezorne confirms operating hours, channels, included hours, response targets and what counts as an incident versus a change request.
 - Use a “Platforms and technologies” section until Elezorne confirms which firms are formal strategic partners. Name Odoo and Sage only where the business relationship and competency claims are accurate.
 - Build sector pages around real Elezorne experience; otherwise label them as example use cases or areas of interest, not completed client work.
+
+## Elezorne site content plan
+
+The site now organizes the material into three visitor paths that reflect Elezorne's stated offer:
+
+- **Solutions:** explain the business functions a connected ERP may cover (finance, sales/CRM, procurement/inventory, people/payroll, manufacturing/quality, reporting), the Odoo/Sage options Elezorne already names, and a seven-stage implementation journey (analysis, planning, implementation, data migration, training, go-live and care). Product features and module availability are qualified by edition, licensing and agreed scope.
+- **Services:** describe consulting, ERP implementation, custom software/integrations and general merchandise supply with an engagement approach. Support options are presented as Essential, Business and Premium planning tiers. Channels, service windows, monthly allowances, response targets, review frequency, included changes and fees are negotiated in a written proposal; no Growth Stack SLAs or rates are copied into Elezorne's offer.
+- **Training:** present practical, role-based learning for the system and workflows Elezorne configures, including team workshops, individual guidance and on-the-job walkthroughs where the project allows. Training topics include finance, sales/CRM, procurement/inventory and people/payroll. The site makes no certification claim and does not promise AGL's training centres or locations.
+
+Case Studies and Insights have been removed from the main navigation and routing while Elezorne has no approved case material to publish. A lending journey used on the homepage is explicitly presented as an example process, not a client result. The technology section says platforms and tools, not “strategic partners,” because AGL's partner logos and relationships cannot be attributed to Elezorne. Elezorne should add partner logos only after confirming its own current partner agreements and permissions.
 
 ## Source pages reviewed
 
@@ -75,5 +103,13 @@ Growth Stack's client page displays named customer logos and invites prospective
 - AGL business process reengineering: https://www.aglconsulting.net/business-process-reengineering
 - AGL business process outsourcing: https://www.aglconsulting.net/business-process-outsourcing
 - AGL Nigeria e-invoicing: https://www.aglconsulting.net/e-invoicing-for-nigeria
+- AGL solutions catalogue: https://www.aglconsulting.net/solutions
+- AGL services overview: https://www.aglconsulting.net/services
+- AGL ERP training: https://www.aglconsulting.net/erp-training
+- AGL Sage X3: https://www.aglconsulting.net/sage-x3
+- AGL Sage 200 Evolution: https://www.aglconsulting.net/sage-200-evolution
+- AGL Sage 300 People: https://www.aglconsulting.net/sage-300-people
+- AGL Sage CRM: https://www.aglconsulting.net/sage-crm
+- AGL Sage Business Cloud Accounting: https://www.aglconsulting.net/sage-business-cloud-accounting
 
-The review followed the primary navigation and relevant linked service, pricing, about and client pages. Some product and industry subpages were inaccessible to the research browser. This is not an exhaustive archival copy of every article, resource or product detail on either site.
+The review followed the primary navigation and relevant linked service, pricing, about, client, solutions and training pages. Some product and industry subpages were inaccessible to the research browser. This is not an exhaustive archival copy of every article, resource or product detail on either site.

@@ -28,10 +28,11 @@ export const Footer = () => {
           <div>
             <h4>EXPLORE</h4>
             <Link to="/">Home</Link>
+            <Link to="/solutions">Solutions</Link>
             <Link to="/services">Services</Link>
+            <Link to="/training">Training</Link>
             <a href="/#platform">Platform</a>
             <a href="/#pricing">Pricing and support</a>
-            <Link to="/projects">Case Studies</Link>
             <Link to="/contact">Contact Us</Link>
             <Link to="/demo">Book a Demo</Link>
           </div>
