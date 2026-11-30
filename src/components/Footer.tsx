@@ -13,7 +13,7 @@ export const Footer = () => {
             <img className="brand-logo" src={logo} alt="" /> Elezorne
           </Link>
           <p className="footer-blurb">
-            Elezorne Nigeria Limited supports organisations across Nigeria with ERP implementation, custom software, business consulting and general merchandise supply.
+            Technology. Solutions. Growth. Elezorne Nigeria Limited provides ERP implementation, cloud hosting, software development and commercial supply for organisations across Nigeria.
           </p>
           <div className="footer-socials">
             <a href="https://wa.me/2348122978069" target="_blank" rel="noopener noreferrer" title="WhatsApp">
@@ -29,6 +29,10 @@ export const Footer = () => {
             <Link to="/">Home</Link>
             <Link to="/solutions">Solutions</Link>
             <Link to="/services">Services</Link>
+            <Link to="/erp-solutions">ERP solutions</Link>
+            <Link to="/cloud-hosting">Cloud hosting</Link>
+            <Link to="/software-development">Software development</Link>
+            <Link to="/general-merchandise">General merchandise</Link>
             <Link to="/training">Training</Link>
             <a href="/#platform">Platform</a>
             <a href="/#pricing">Pricing and support</a>

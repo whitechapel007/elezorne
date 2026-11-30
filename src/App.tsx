@@ -6,6 +6,7 @@ import { Home } from "./pages/Home";
 import { AboutPage, ContactPage, DemoPage, NotFound, ServicesPage } from "./pages/ContentPages";
 import { SolutionsPage } from "./pages/Solutions";
 import { TrainingPage } from "./pages/Training";
+import { ServiceDetailPage } from "./pages/ServiceDetail";
 
 function ScrollAnimations() {
   const { pathname } = useLocation();
@@ -49,6 +50,10 @@ function App() {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/solutions" element={<SolutionsPage />} />
             <Route path="/services" element={<ServicesPage />} />
+            <Route path="/erp-solutions" element={<ServiceDetailPage service="erp-solutions" />} />
+            <Route path="/cloud-hosting" element={<ServiceDetailPage service="cloud-hosting" />} />
+            <Route path="/software-development" element={<ServiceDetailPage service="software-development" />} />
+            <Route path="/general-merchandise" element={<ServiceDetailPage service="general-merchandise" />} />
             <Route path="/training" element={<TrainingPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/demo" element={<DemoPage />} />
