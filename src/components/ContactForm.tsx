@@ -5,7 +5,7 @@ import { z } from "zod";
 import { useSearchParams } from "react-router-dom";
 import { ArrowUpRight, Check } from "lucide-react";
 import { ContactFormData } from "../types";
-import { sendLeadToWhatsApp } from "../utils/whatsapp";
+import { sendLeadToEmail } from "../utils/email";
 
 const contactSchema = z.object({
   name: z.string().trim().min(2, "Please enter your name"),
@@ -60,7 +60,8 @@ export const ContactForm = ({ onSubmit, className = "" }: ContactFormProps) => {
         data.service && `Area of interest: ${serviceOptions.find(([value]) => value === data.service)?.[1] ?? data.service}`,
         data.message && `What I need help with: ${data.message}`,
       ].filter(Boolean).join("\n");
-      sendLeadToWhatsApp(message);
+      sendLeadToEmail("Elezorne website enquiry", message);
+      setSubmitted(true);
     } catch {
       setSubmitError("We couldn’t prepare your enquiry. Please email ceo@elezornenig.com or call +234 812 297 8069.");
     }
@@ -68,7 +69,7 @@ export const ContactForm = ({ onSubmit, className = "" }: ContactFormProps) => {
 
   return (
     <form onSubmit={handleSubmit(submit)} className={`lead-form ${className}`}>
-      {submitted && <div className="lead-success" role="status"><Check size={19}/><span>Your enquiry has been sent to Elezorne.</span></div>}
+      {submitted && <div className="lead-success" role="status"><Check size={19}/><span>Your email app should open with the enquiry ready to send. Please review and send it there.</span></div>}
       <div className="lead-form-grid">
         <label className="lead-field"><span>Name <b>Required</b></span><input {...register("name")} autoComplete="name" placeholder="Your name" required aria-invalid={!!errors.name} />{errors.name && <small role="alert">{errors.name.message}</small>}</label>
         <label className="lead-field"><span>Work email <b>Required</b></span><input {...register("email")} type="email" autoComplete="email" placeholder="you@company.com" required aria-invalid={!!errors.email}/>{errors.email && <small role="alert">{errors.email.message}</small>}</label>
@@ -78,8 +79,8 @@ export const ContactForm = ({ onSubmit, className = "" }: ContactFormProps) => {
       </div>
       <label className="lead-field"><span>Anything else we should know? <em>Optional</em></span><textarea {...register("message")} rows={4} placeholder="A short description of the goal, process or challenge is helpful."/></label>
       {submitError && <p className="lead-error" role="alert">{submitError}</p>}
-      <button type="submit" className="lead-submit" disabled={isSubmitting}>{isSubmitting ? "Preparing enquiry…" : <>Continue to WhatsApp <ArrowUpRight size={16}/></>}</button>
-      <p className="lead-privacy">Your message opens in WhatsApp for you to review and send. You can also email <a href="mailto:ceo@elezornenig.com">ceo@elezornenig.com</a>.</p>
+      <button type="submit" className="lead-submit" disabled={isSubmitting}>{isSubmitting ? "Preparing enquiry…" : <>Continue by email <ArrowUpRight size={16}/></>}</button>
+      <p className="lead-privacy">Your email app opens with your enquiry for you to review and send. If it does not open, email <a href="mailto:ceo@elezornenig.com">ceo@elezornenig.com</a>.</p>
     </form>
   );
 };

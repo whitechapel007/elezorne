@@ -2,6 +2,9 @@ import { useState } from "react";
 import { ArrowRight, ArrowUpRight, Boxes, Briefcase, Building, CalendarDays, ChartNoAxesCombined, CircleCheck, ClipboardList, Cloud, Code, Factory, Fuel, GraduationCap, HeartPulse, Landmark, LifeBuoy, PackageCheck, Search, Settings, ShoppingCart, Store, Truck, UsersRound } from "lucide-react";
 import { Link } from "react-router-dom";
 import erpImage from "../assets/erp-image.jpeg";
+import mastaLogo from "../assets/masta-services.jpeg";
+import rayzoneLogo from "../assets/rayzone.jpeg";
+import wendyLogo from "../assets/wendy.jpeg";
 
 const services = [
   { Icon: Boxes, num: "01", title: "ERP implementation", desc: "As an Odoo partner and Sage ERP implementation provider, configure business systems around your organisation’s workflows.", label: "Explore ERP services", path: "/erp-solutions" },
@@ -60,7 +63,7 @@ export const Home = () => {
 
     <section className="home-introduction"><div><span className="point-num">YOUR BUSINESS AND TECHNOLOGY PARTNER</span><h2>Your trusted partner for business and <em>technology solutions.</em></h2></div><div><p>Every successful organisation needs the right systems, technology and resources to operate effectively. Elezorne combines technology expertise with a practical understanding of business operations to help improve efficiency, strengthen processes and support sustainable growth.</p><p>As an Odoo partner and provider of Sage ERP implementation services, we help you connect essential business functions. We also provide cloud hosting, custom software development and commercial supply services to address broader organisational needs.</p><Link className="under-link" to="/about">About Elezorne <ArrowRight size={15}/></Link></div></section>
 
-    <section className="client-reference-section" aria-label="Selected Elezorne clients"><span>SELECTED ORGANISATIONS WE'VE WORKED WITH</span><div><b>Masta Services <small>Construction</small></b><b>Rayzone Group</b><b>Skin by Wendy Enterprise</b></div></section>
+    <section className="client-reference-section" aria-label="Selected Elezorne clients"><div className="client-reference-heading"><span>SELECTED ORGANISATIONS WE'VE WORKED WITH</span><p>Working alongside teams across different sectors.</p></div><div className="client-marquee" role="region" aria-roledescription="carousel" aria-label="Masta Services Construction, Rayzone Group, Skin by Wendy Enterprise" tabIndex={0}><div className="client-marquee-track"><div className="client-marquee-group">{[[mastaLogo,"Masta Services Construction"],[rayzoneLogo,"Rayzone Group"],[wendyLogo,"Skin by Wendy Enterprise"]].map(([src,alt])=><div className="client-logo-card" key={alt}><img src={src} alt={alt}/></div>)}</div><div className="client-marquee-group" aria-hidden="true">{[[mastaLogo,"Masta Services Construction"],[rayzoneLogo,"Rayzone Group"],[wendyLogo,"Skin by Wendy Enterprise"]].map(([src,alt])=><div className="client-logo-card" key={alt}><img src={src} alt=""/></div>)}</div></div></div></section>
 
     <section className="platform-section home-platform" id="platform">
       <div className="section-kicker">THE PLATFORM <span>CONNECTED BUSINESS SYSTEMS</span></div>
