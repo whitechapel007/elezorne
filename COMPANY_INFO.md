@@ -93,7 +93,7 @@ The website has been built with modern technologies:
 
 The current company profile is the primary content source for the brand tagline, mission, vision, values, Odoo partner status and service descriptions. It names Elezorne as an Odoo partner, but does not claim Odoo Gold status, certifications or implementation metrics. Existing company contact details remain in use where the profile contains placeholders.
 
-The homepage uses an Unsplash image of a laptop analytics dashboard (Stephen Dawson, Unsplash) for ERP-related visual context. Elezorne's supplied `src/assets/erp-image.jpeg` Odoo applications illustration is used on the ERP service page.
+Elezorne's supplied `src/assets/erp-image.jpeg` Odoo applications illustration is used as the ERP visual on both the homepage and ERP service page.
 
 Case Studies and Insights are not in the active navigation or router while approved case material is unavailable. Do not restore case claims without client approval and evidence.
 
