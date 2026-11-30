@@ -11,9 +11,8 @@
 |------|-------|--------|
 | Company Name | ELEZORNE Nigeria Limited | ✅ |
 | Email | ceo@elezornenig.com | ✅ |
-| Phone 1 | +234 706 684 5968 | ✅ |
-| Phone 2 | +234 812 297 8069 | ✅ |
-| WhatsApp | +234 706 684 5968 | ✅ |
+| Phone | +234 812 297 8069 | ✅ |
+| WhatsApp | +234 812 297 8069 | ✅ |
 | Address | Block M0000, Shop E111, First Floor, APO Urban Shelter Market, APO Resettlement, Abuja, FCT, Nigeria | ✅ |
 | Primary Color | Gold (#FFD700) | ✅ |
 | Secondary Color | Dark Green (#1B5E20) | ✅ |
@@ -32,9 +31,8 @@
 - [x] Company full name: "ELEZORNE Nigeria Limited"
 - [x] Company description integrated
 - [x] Email link: ceo@elezornenig.com (clickable)
-- [x] Phone 1: +234 706 684 5968 (tel: link)
-- [x] Phone 2: +234 812 297 8069 (tel: link)
-- [x] WhatsApp: +234 706 684 5968 (WhatsApp: link)
+- [x] Phone: +234 812 297 8069 (tel: link)
+- [x] WhatsApp: +234 812 297 8069 (WhatsApp: link)
 - [x] Full address displayed
 - [x] Address in formatted box
 - [x] Location context added

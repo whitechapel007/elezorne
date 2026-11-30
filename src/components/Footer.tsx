@@ -12,13 +12,13 @@ export const Footer = () => {
             <span className="brand-symbol">E</span> Elezorne
           </Link>
           <p className="footer-blurb">
-            ELEZORNE Nigeria Limited specializes in business process optimization solutions designed to help organizations improve operational efficiency, reduce costs, and drive sustainable growth.
+            Elezorne Nigeria Limited supports organisations across Nigeria with ERP implementation, custom software, business consulting and general merchandise supply.
           </p>
           <div className="footer-socials">
-            <a href="https://wa.me/234706684596" target="_blank" rel="noopener noreferrer" title="WhatsApp">
+            <a href="https://wa.me/2348122978069" target="_blank" rel="noopener noreferrer" title="WhatsApp">
               <MessageCircle size={20} />
             </a>
-            <span>LinkedIn</span>
+            <a href="https://www.linkedin.com/company/elezorne/" target="_blank" rel="noopener noreferrer" title="LinkedIn">LinkedIn</a>
             <span>YouTube</span>
             <span>Instagram</span>
           </div>
@@ -29,6 +29,8 @@ export const Footer = () => {
             <h4>EXPLORE</h4>
             <Link to="/">Home</Link>
             <Link to="/services">Services</Link>
+            <a href="/#platform">Platform</a>
+            <a href="/#pricing">Pricing and support</a>
             <Link to="/projects">Case Studies</Link>
             <Link to="/contact">Contact Us</Link>
             <Link to="/demo">Book a Demo</Link>
@@ -36,7 +38,7 @@ export const Footer = () => {
 
           <div>
             <h4>SERVING NIGERIA</h4>
-            <span>Supporting businesses and organizations across Nigeria with proven optimization solutions.</span>
+            <span>Abuja-based business and technology support, scoped to each organisation’s requirements.</span>
             
             <h4 className="footer-sayhello">GET IN TOUCH</h4>
             
@@ -50,13 +52,6 @@ export const Footer = () => {
               
               <div className="flex items-center gap-2">
                 <Phone size={16} className="text-brand-gold" />
-                <a href="tel:+2347066845968" className="hover:underline">
-                  +234 706 684 5968
-                </a>
-              </div>
-              
-              <div className="flex items-center gap-2">
-                <Phone size={16} className="text-brand-gold" />
                 <a href="tel:+2348122978069" className="hover:underline">
                   +234 812 297 8069
                 </a>
@@ -64,8 +59,8 @@ export const Footer = () => {
               
               <div className="flex items-center gap-2">
                 <MessageCircle size={16} className="text-brand-gold" />
-                <a href="https://wa.me/234706684596" target="_blank" rel="noopener noreferrer" className="hover:underline">
-                  WhatsApp: +234 706 684 5968
+                <a href="https://wa.me/2348122978069" target="_blank" rel="noopener noreferrer" className="hover:underline">
+                  WhatsApp: +234 812 297 8069
                 </a>
               </div>
             </div>

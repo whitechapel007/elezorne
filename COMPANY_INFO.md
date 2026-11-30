@@ -30,9 +30,8 @@
 - **Alternative:** [To be confirmed]
 
 ### Phone Numbers
-- **Phone 1:** +234 706 684 5968
-- **Phone 2:** +234 812 297 8069
-- **WhatsApp:** +234 706 684 5968
+- **Phone:** +234 812 297 8069
+- **WhatsApp:** +234 812 297 8069
 
 ### Physical Address
 **Block M0000, Shop E111, First Floor**
@@ -92,7 +91,7 @@ The website has been built with modern technologies:
 - All contact methods displayed with icons
 - Email: ceo@elezornenig.com
 - Phone numbers: Both numbers listed
-- WhatsApp integration: Direct link to +234 706 684 5968
+- WhatsApp integration: Direct link to +234 812 297 8069
 - Physical location: Abuja, FCT, Nigeria
 - Contact form for inquiries
 
