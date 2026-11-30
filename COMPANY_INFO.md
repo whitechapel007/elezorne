@@ -14,12 +14,25 @@
 Elezorne's website presents these service areas:
 
 - ERP implementation and configuration using Odoo and Sage solutions
+- Cloud hosting and infrastructure planning, including scoped server provisioning and network configuration
 - Business consulting and process improvement
 - Custom software, workflow automation and integrations
 - General merchandise sourcing and supply to agreed requirements
 - ERP and business-system user training, scoped to the selected system and team needs
+- Business process outsourcing for agreed finance/accounting, HR or payroll activities
+- Business process reengineering, IT infrastructure, project management, and specified computer hardware/software sourcing
 
-Training is described as practical and role-based. Delivery formats, modules and post-launch support are agreed per engagement. Do not claim vendor certification, formal partner badges, fixed support hours, response SLAs, implementation statistics, client results or fixed prices unless Elezorne confirms them.
+Training is described as practical and role-based. Delivery formats, modules and post-launch support are agreed per engagement. Cloud provider, architecture, security controls, backups, availability, data location and management responsibilities must be defined per proposal. Do not claim vendor certification, formal partner badges, fixed support hours, response SLAs, implementation statistics, client results or fixed prices unless Elezorne confirms them.
+
+Growth Stack's Odoo Gold Partner badge, NITDA/NDPC/CPN/OGISP/NRS registrations and accreditations, Lenovo and BOP Alliance badges, awards, ICAN relationship, press mentions and Lagos/Abuja office details belong to Growth Stack. They are not Elezorne credentials, endorsements or locations and must not appear on Elezorne's site without separate verification and authorization. The About page instead explains Elezorne's project-level approach to accountability and compliance-aware delivery.
+
+The Training page covers practical learning in finance and accounting, sales and customer workflows, CRM/customer service, procurement and inventory, people/HR/payroll, and reporting. Delivery formats include team workshops, personal guidance, on-the-job walkthroughs, self-study materials, and remote or in-person sessions when agreed. Describe training as a way to support user confidence and adoption; do not promise certification, employment, income increases or guaranteed business returns.
+
+The About page presents Elezorne's functional focus as finance and accounting, people and payroll workflows, customer lifecycle management, procurement and inventory, project operations and business insight, and digital process support for compliance needs. Its vision and mission copy frames Elezorne's direction around helping Nigerian organisations become more capable and connected, solving operational problems with practical process and technology improvements, and helping teams carry changes forward. This is brand positioning, not a claim of regulatory certification or a guarantee of client outcomes.
+
+The Services page also describes process reviews and reengineering, scoped outsourcing of finance/accounting, HR or payroll activities, IT infrastructure planning, project management, and sourcing of specified computer hardware/software. Outsourced scope, responsibilities, access, controls and handovers must be agreed explicitly. Cloud provider, security, availability, data location, backup and infrastructure management are also set per engagement.
+
+The Solutions page describes a range intended to support SMEs through larger organisations, and lists Sage X3; Sage 300cloud, Sage 200 Evolution and Sage 50c Pastel; Sage 300 People and Sage VIP Premier; Sage CRM and CRM Premium (Sage 200 Evolution add-on); and Optimum Automotive. It also describes possible feature areas such as multi-currency, bank reconciliation, tax reporting, payroll and HR, employee/manager self-service, recruitment, transaction processing, fiscal periods and analytics dashboards. Availability is qualified by product, edition, market, licence and configuration. Do not state that every listed product or feature is currently available through Elezorne without confirmation.
 
 ## Brand Identity
 
@@ -64,7 +77,7 @@ The website has been built with modern technologies:
 
 1. **Home** (`/`) - Elezorne overview, process focus, platform, pricing/support overview and training entry point
 2. **Solutions** (`/solutions`) - ERP modules, Odoo/Sage context and a seven-stage implementation journey
-3. **Services** (`/services`) - Consulting, ERP implementation, custom development, merchandise supply, quote model and care options
+3. **Services** (`/services`) - Consulting, ERP implementation, cloud hosting, custom development, merchandise supply, quote model and care options
 4. **Training** (`/training`) - Role-based system learning, formats and outcomes
 5. **About** (`/about`) - Elezorne's purpose and way of working; no invented founding story
 6. **Contact** (`/contact`) and **Discovery** (`/demo`) - Enquiry and booking paths

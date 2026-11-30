@@ -38,7 +38,9 @@ AGL describes ERP as a shared database used by multiple business functions, with
 
 ### Cloud and infrastructure
 
-AGL describes Infrastructure as a Service as managed enterprise infrastructure, server provisioning and network configuration. Its page emphasizes scalable resources, shared data-centre infrastructure, reduced upfront server setup, and consumption-based costs. It also mentions high availability, interoperability, security and encryption. These are descriptions of AGL's offer and should not be represented as Elezorne capabilities unless confirmed.
+AGL describes Infrastructure as a Service as managed enterprise infrastructure, server provisioning and network configuration. Its page emphasizes scalable resources, shared data-centre infrastructure, reduced upfront server setup, and consumption-based costs. It also mentions high availability, interoperability, security and encryption. Elezorne has directed that its website cover cloud hosting as a service category; Elezorne's page describes scoped infrastructure planning and provisioning without claiming AGL's provider, availability, security or performance guarantees.
+
+AGL's ERP page also features a testimonial from Whassan Nigeria Ltd (WENL), attributed to Rasaq Raheem, Treasury and Billing Manager, and referencing Sage 200 Evolution and VIP Premier. This is AGL's customer proof and must not be presented as an Elezorne client quote or result.
 
 ### Brand and partner presentation
 
