@@ -1,14 +1,14 @@
 import { useState } from "react";
-import { ArrowRight, ArrowUpRight, ChartNoAxesCombined, CircleCheck, Factory, Landmark, PackageCheck, ShoppingCart, UsersRound } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Boxes, Briefcase, Building, CalendarDays, ChartNoAxesCombined, CircleCheck, ClipboardList, Cloud, Code, Factory, Fuel, GraduationCap, HeartPulse, Landmark, LifeBuoy, PackageCheck, Search, Settings, ShoppingCart, Store, Truck, UsersRound } from "lucide-react";
 import { Link } from "react-router-dom";
 import erpImage from "../assets/erp-image.jpeg";
 
 const services = [
-  ["01", "ERP implementation", "As an Odoo partner and Sage ERP implementation provider, configure business systems around your organisation’s workflows.", "Explore ERP services", "/erp-solutions"],
-  ["02", "Business consulting", "Review processes, identify constraints and shape practical improvements or project plans.", "Improve how work flows", "/services"],
-  ["03", "Cloud hosting", "Deploy and manage business applications in a hosting environment planned around your requirements.", "Discuss infrastructure", "/cloud-hosting"],
-  ["04", "Software development", "Build applications, connect systems and automate defined workflows where standard tools fall short.", "Plan custom work", "/software-development"],
-  ["05", "Commercial supply", "Source specified technology, office, industrial and general merchandise for your organisation.", "Talk through a requirement", "/general-merchandise"],
+  { Icon: Boxes, num: "01", title: "ERP implementation", desc: "As an Odoo partner and Sage ERP implementation provider, configure business systems around your organisation’s workflows.", label: "Explore ERP services", path: "/erp-solutions" },
+  { Icon: Briefcase, num: "02", title: "Business consulting", desc: "Review processes, identify constraints and shape practical improvements or project plans.", label: "Improve how work flows", path: "/services" },
+  { Icon: Cloud, num: "03", title: "Cloud hosting", desc: "Deploy and manage business applications in a hosting environment planned around your requirements.", label: "Discuss infrastructure", path: "/cloud-hosting" },
+  { Icon: Code, num: "04", title: "Software development", desc: "Build applications, connect systems and automate defined workflows where standard tools fall short.", label: "Plan custom work", path: "/software-development" },
+  { Icon: PackageCheck, num: "05", title: "Commercial supply", desc: "Source specified technology, office, industrial and general merchandise for your organisation.", label: "Talk through a requirement", path: "/general-merchandise" },
 ];
 
 const modules = [
@@ -21,22 +21,22 @@ const modules = [
 ];
 
 const industries = [
-  ["MANUFACTURING", "Plan materials, production and quality checks alongside purchasing and stock."],
-  ["DISTRIBUTION AND WHOLESALE", "Connect customer orders, purchasing, warehouse activity and inventory visibility."],
-  ["RETAIL AND TRADING", "Coordinate point-of-sale, sales orders, stock, customer records and financial workflows."],
-  ["CONSTRUCTION AND REAL ESTATE", "Track project activities, resources, procurement and cost information in agreed workflows."],
-  ["OIL AND GAS", "Connect purchasing, inventory, finance and operational reporting for defined business needs."],
-  ["HEALTHCARE AND HOSPITALITY", "Organise finance, purchasing, service operations and reporting workflows."],
-  ["PROFESSIONAL AND PUBLIC SECTOR", "Support service delivery, projects, finance and operational information management."],
+  { Icon: Factory, title: "MANUFACTURING", desc: "Plan materials, production and quality checks alongside purchasing and stock." },
+  { Icon: Truck, title: "DISTRIBUTION AND WHOLESALE", desc: "Connect customer orders, purchasing, warehouse activity and inventory visibility." },
+  { Icon: Store, title: "RETAIL AND TRADING", desc: "Coordinate point-of-sale, sales orders, stock, customer records and financial workflows." },
+  { Icon: Building, title: "CONSTRUCTION AND REAL ESTATE", desc: "Track project activities, resources, procurement and cost information in agreed workflows." },
+  { Icon: Fuel, title: "OIL AND GAS", desc: "Connect purchasing, inventory, finance and operational reporting for defined business needs." },
+  { Icon: HeartPulse, title: "HEALTHCARE AND HOSPITALITY", desc: "Organise finance, purchasing, service operations and reporting workflows." },
+  { Icon: Landmark, title: "PROFESSIONAL AND PUBLIC SECTOR", desc: "Support service delivery, projects, finance and operational information management." },
 ];
 
 const deliveryStages = [
-  ["01", "Understand", "Engage your organisation to understand processes, challenges and objectives."],
-  ["02", "Analyse", "Assess systems, workflows and operational requirements to identify opportunities."],
-  ["03", "Plan", "Define the solution, scope and delivery plan around your objectives."],
-  ["04", "Implement", "Configure, develop, deploy or supply the agreed solution."],
-  ["05", "Train and transition", "Equip relevant users and stakeholders to use the solution effectively."],
-  ["06", "Support and improve", "Provide agreed assistance, maintenance and improvement services."],
+  { Icon: Search, num: "01", title: "Understand", desc: "Engage your organisation to understand processes, challenges and objectives." },
+  { Icon: ClipboardList, num: "02", title: "Analyse", desc: "Assess systems, workflows and operational requirements to identify opportunities." },
+  { Icon: CalendarDays, num: "03", title: "Plan", desc: "Define the solution, scope and delivery plan around your objectives." },
+  { Icon: Settings, num: "04", title: "Implement", desc: "Configure, develop, deploy or supply the agreed solution." },
+  { Icon: GraduationCap, num: "05", title: "Train and transition", desc: "Equip relevant users and stakeholders to use the solution effectively." },
+  { Icon: LifeBuoy, num: "06", title: "Support and improve", desc: "Provide agreed assistance, maintenance and improvement services." },
 ];
 
 export const Home = () => {
@@ -70,11 +70,11 @@ export const Home = () => {
       <Link className="under-link" to="/contact?service=erp">Not sure which modules you need? Ask for a module discussion <ArrowRight size={15}/></Link>
     </section>
 
-    <section className="home-industries"><div className="home-section-heading"><div><span className="point-num">INDUSTRIES</span><h2>Solutions shaped around<br/><em>your business context.</em></h2></div><p>Our ERP services are suitable for organisations across different sectors. We assess each organisation’s processes and objectives before recommending a product or scope.</p></div><div className="home-industry-grid">{industries.map(([title,desc],i)=><article key={title}><span>0{i+1} / INDUSTRY</span><h3>{title}</h3><p>{desc}</p></article>)}</div><p className="home-small-note">Sector fit depends on requirements, selected products and implementation scope.</p><Link className="under-link" to="/contact?service=erp">Discuss your industry requirements <ArrowRight size={15}/></Link></section>
+    <section className="home-industries"><div className="home-section-heading"><div><span className="point-num">INDUSTRIES</span><h2>Solutions shaped around<br/><em>your business context.</em></h2></div><p>Our ERP services are suitable for organisations across different sectors. We assess each organisation’s processes and objectives before recommending a product or scope.</p></div><div className="home-industry-grid">{industries.map(({Icon,title,desc},i)=><article key={title}><div className="home-industry-icon"><Icon/></div><span>0{i+1} / INDUSTRY</span><h3>{title}</h3><p>{desc}</p></article>)}</div><p className="home-small-note">Sector fit depends on requirements, selected products and implementation scope.</p><Link className="under-link" to="/contact?service=erp">Discuss your industry requirements <ArrowRight size={15}/></Link></section>
 
-    <section className="services-section home-services"><div className="section-kicker">OUR CORE SERVICES <span>INTEGRATED BUSINESS SOLUTIONS</span></div><div className="services-heading"><h2>Comprehensive solutions.<br/><em>One reliable partner.</em></h2><p>From ERP implementation and cloud hosting to custom software and commercial supply, our services address different parts of your organisation’s needs.</p></div><div className="service-list">{services.map(([num,title,desc,label,path])=><Link key={num} className="service-row" to={path}><span className="service-num">{num}</span><h3>{title}</h3><p>{desc}</p><span className="service-label">{label}<ArrowUpRight size={16}/></span></Link>)}</div><Link className="under-link" to="/services">See all services <ArrowRight size={15}/></Link></section>
+    <section className="services-section home-services"><div className="section-kicker">OUR CORE SERVICES <span>INTEGRATED BUSINESS SOLUTIONS</span></div><div className="services-heading"><h2>Comprehensive solutions.<br/><em>One reliable partner.</em></h2><p>From ERP implementation and cloud hosting to custom software and commercial supply, our services address different parts of your organisation’s needs.</p></div><div className="service-list">{services.map(({Icon,num,title,desc,label,path})=><Link key={num} className="service-row" to={path}><span className="service-num">{num}</span><span className="service-icon-mark"><Icon/></span><h3>{title}</h3><p>{desc}</p><span className="service-label">{label}<ArrowUpRight size={16}/></span></Link>)}</div><Link className="under-link" to="/services">See all services <ArrowRight size={15}/></Link></section>
 
-    <section className="home-delivery"><div className="home-section-heading"><div><span className="point-num">OUR APPROACH</span><h2>From business challenges<br/>to <em>practical solutions.</em></h2></div><p>We follow a structured approach so every engagement is understood, planned and delivered with clear objectives and responsibilities.</p></div><div className="home-delivery-grid">{deliveryStages.map(([num,title,desc])=><article key={num}><span>{num}</span><h3>{title}</h3><p>{desc}</p></article>)}</div><div className="home-delivery-links"><Link className="under-link" to="/solutions">View ERP solutions <ArrowRight size={15}/></Link><Link className="under-link" to="/training">Plan user training <ArrowRight size={15}/></Link></div></section>
+    <section className="home-delivery"><div className="home-section-heading"><div><span className="point-num">OUR APPROACH</span><h2>From business challenges<br/>to <em>practical solutions.</em></h2></div><p>We follow a structured approach so every engagement is understood, planned and delivered with clear objectives and responsibilities.</p></div><div className="home-delivery-grid">{deliveryStages.map(({Icon,num,title,desc})=><article key={num}><div className="home-stage-icon"><Icon/><span>{num}</span></div><h3>{title}</h3><p>{desc}</p></article>)}</div><div className="home-delivery-links"><Link className="under-link" to="/solutions">View ERP solutions <ArrowRight size={15}/></Link><Link className="under-link" to="/training">Plan user training <ArrowRight size={15}/></Link></div></section>
 
     <section className="pricing-section" id="pricing"><div className="section-kicker">AFTER GO-LIVE <span>SUPPORT SCOPED TO YOUR TEAM</span></div><div className="pricing-heading"><div><h2>Care that keeps<br/><em>your system useful.</em></h2></div><p>Every implementation needs a clear path for questions, issue handling and improvement. Elezorne scopes the support arrangement with you, including channels, service windows, monthly allowance and response targets.</p></div><div className="care-plans"><article><span>FOR SMALLER TEAMS</span><h3>Essential</h3><p>Dependable help for teams that need a clear route to support.</p><ul><li>Email or agreed help-request channel</li><li>Coverage hours and monthly allowance defined in the proposal</li><li>Issue response targets agreed before support begins</li></ul></article><article className="care-featured"><span>FOR GROWING TEAMS</span><h3>Business</h3><p>Broader assistance for organisations that rely on their systems every day.</p><ul><li>Channels selected for your team</li><li>Extended coverage or larger monthly allowance can be scoped</li><li>Reviews and minor changes by agreement</li></ul></article><article><span>FOR COMPLEX OPERATIONS</span><h3>Premium</h3><p>A proactive arrangement for complex or business-critical environments.</p><ul><li>Named contact where included in scope</li><li>Priority handling and response targets agreed in writing</li><li>Scheduled reviews and planned enhancements</li></ul></article></div><div className="pricing-cta"><p>Support hours, response targets, service days, inclusions and fees are set out in a written proposal. No fixed price or response commitment is implied here.</p><Link className="button button-dark" to="/contact?service=support">Discuss a care plan <ArrowUpRight size={16}/></Link></div></section>
 
