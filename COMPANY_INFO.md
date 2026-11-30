@@ -15,6 +15,8 @@
 **Vision:** Become a leading business and technology solutions company recognised for innovation, professionalism, service excellence and lasting value to clients across Nigeria and beyond.
 **Core values:** Integrity, excellence, innovation, customer focus, reliability and professionalism.
 
+**Selected client references supplied by Elezorne:** Masta Services (construction), Rayzone Group, and Skin by Wendy Enterprise. These names may be displayed as organisations Elezorne has worked with; do not add project outcomes, quotes, metrics or logos without separate client-approved material.
+
 ### Current Service Positioning
 
 Elezorne's website presents these service areas:
@@ -81,7 +83,7 @@ The website has been built with modern technologies:
 
 ### Pages Included
 
-1. **Home** (`/`) - Company introduction, Odoo/Sage positioning, interactive module explainer, industry examples, core services, six-step approach, support options and training CTA
+1. **Home** (`/`) - Company introduction, Odoo/Sage positioning, selected client names, interactive module explainer, industry examples, core services, six-step approach, support options and training CTA
 2. **Solutions** (`/solutions`) - ERP modules, Odoo partner and Sage implementation context, product families and implementation approach
 3. **Services** (`/services`) - Integrated overview with dedicated ERP, cloud hosting, software development and general merchandise pages
 4. **Training** (`/training`) - Role-based system learning, formats and outcomes
@@ -90,6 +92,8 @@ The website has been built with modern technologies:
 7. **Service detail pages** (`/erp-solutions`, `/cloud-hosting`, `/software-development`, `/general-merchandise`) - Individual scope, capabilities, delivery steps and enquiry CTA
 
 The current company profile is the primary content source for the brand tagline, mission, vision, values, Odoo partner status and service descriptions. It names Elezorne as an Odoo partner, but does not claim Odoo Gold status, certifications or implementation metrics. Existing company contact details remain in use where the profile contains placeholders.
+
+The homepage uses an Unsplash image of a laptop analytics dashboard (Stephen Dawson, Unsplash) for ERP-related visual context. Elezorne's supplied `src/assets/erp-image.jpeg` Odoo applications illustration is used on the ERP service page.
 
 Case Studies and Insights are not in the active navigation or router while approved case material is unavailable. Do not restore case claims without client approval and evidence.
 

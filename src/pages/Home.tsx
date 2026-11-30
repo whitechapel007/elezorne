@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight, ChartNoAxesCombined, CircleCheck, Factory, Landmark, PackageCheck, ShoppingCart, UsersRound } from "lucide-react";
 import { Link } from "react-router-dom";
+import erpImage from "../assets/erp-image.jpeg";
 
 const services = [
   ["01", "ERP implementation", "As an Odoo partner and Sage ERP implementation provider, configure business systems around your organisation’s workflows.", "Explore ERP services", "/erp-solutions"],
@@ -52,17 +53,14 @@ export const Home = () => {
           <div className="hero-actions"><Link className="button button-dark" to="/solutions">Explore our solutions <ArrowUpRight size={17}/></Link><Link className="text-link" to="/contact">Talk to our team <ArrowRight size={15}/></Link></div>
           <div className="hero-proof"><span className="proof-check"><CircleCheck size={17}/></span><span>Abuja-based<br/>working with organisations across Nigeria</span></div>
         </div>
-        <div className="hero-art" role="img" aria-label="Business colleagues reviewing operational information">
-          <div className="art-backdrop" />
-          <div className="image-note"><span>ODOO PARTNER · SAGE ERP</span><b>Our expertise.<br/>Your business advantage.</b></div>
-          <div className="metric-card"><span className="metric-icon"><ChartNoAxesCombined size={17}/></span><span className="metric-caption">CONNECTED WORKFLOWS</span><strong>One clearer view.</strong><small><i/> Information teams can use</small><div className="sparkline"><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/></div></div>
-          <div className="art-index">Configured around your organisation’s needs <ArrowUpRight size={14}/></div>
-        </div>
+        <figure className="hero-art hero-erp-art"><img src={erpImage} alt="Odoo business applications for HR, sales, projects, CRM, inventory, accounting, ecommerce, purchasing, manufacturing and websites"/><figcaption>ODOO BUSINESS APPLICATIONS</figcaption></figure>
       </div>
       <div className="hero-bottom"><span>ELEZORNE NIGERIA LIMITED</span><span className="hero-bottom-note">Technology, business solutions and commercial supply for organisations across Nigeria.</span></div>
     </section>
 
     <section className="home-introduction"><div><span className="point-num">YOUR BUSINESS AND TECHNOLOGY PARTNER</span><h2>Your trusted partner for business and <em>technology solutions.</em></h2></div><div><p>Every successful organisation needs the right systems, technology and resources to operate effectively. Elezorne combines technology expertise with a practical understanding of business operations to help improve efficiency, strengthen processes and support sustainable growth.</p><p>As an Odoo partner and provider of Sage ERP implementation services, we help you connect essential business functions. We also provide cloud hosting, custom software development and commercial supply services to address broader organisational needs.</p><Link className="under-link" to="/about">About Elezorne <ArrowRight size={15}/></Link></div></section>
+
+    <section className="client-reference-section" aria-label="Selected Elezorne clients"><span>SELECTED ORGANISATIONS WE'VE WORKED WITH</span><div><b>Masta Services <small>Construction</small></b><b>Rayzone Group</b><b>Skin by Wendy Enterprise</b></div></section>
 
     <section className="platform-section home-platform" id="platform">
       <div className="section-kicker">THE PLATFORM <span>CONNECTED BUSINESS SYSTEMS</span></div>

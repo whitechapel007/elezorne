@@ -21,7 +21,7 @@ interface DemoFormProps {
   className?: string;
 }
 
-const industries = ["Financial services", "Manufacturing", "Distribution and wholesale", "Retail", "Healthcare", "Energy and utilities", "Construction", "Professional services", "Public sector", "Other"];
+const industries = ["Manufacturing", "Distribution and wholesale", "Retail and trading", "Construction and real estate", "Oil and gas", "Healthcare and hospitality", "Professional services", "Public sector", "Other"];
 const services = [
   ["erp", "ERP implementation (Odoo or Sage)"],
   ["consulting", "Business consulting"],
